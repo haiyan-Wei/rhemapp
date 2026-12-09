@@ -24,6 +24,7 @@
     --sage: #54705f;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
@@ -90,7 +91,7 @@
 
 <header>
   <h1>RHEM Maps</h1>
-  <p>rSVI and RHEM model outputs for 19 western US states, at 30&nbsp;m resolution</p>
+  <p>rSVI for 19 western US states, at 30&nbsp;m resolution (prototype)</p>
   <nav>
     <a href="#about">About the layers</a>
     <a href="index.html">RHEM home</a>
@@ -121,9 +122,8 @@
       </thead>
       <tbody>
         <!-- EDIT: replace the text in [brackets] -->
-        <tr><td>rSVI 1.0</td><td>[One sentence describing this layer]</td><td>[Range or classes]</td></tr>
-        <tr><td>rSVI 1.5</td><td>[One sentence describing this layer]</td><td>[Range or classes]</td></tr>
-        <tr><td>rSVI 2.0</td><td>[One sentence describing this layer]</td><td>[Range or classes]</td></tr>
+        <tr><td>rSVI 1.0</td><td>[One sentence describing this layer]</td><td>High, Moderately high, Moderate, Low</td></tr>
+        <tr><td>rSVI 1.5</td><td>[One sentence describing this layer]</td><td>High, Moderately high, Moderate, Low</td></tr>
       </tbody>
     </table>
   </div>
@@ -143,7 +143,7 @@
   // EDIT: paste the public address of your ArcGIS map app between the quotes.
   // Example: "https://experience.arcgis.com/experience/abc123..."
   // Leave it empty to keep showing "Map coming soon".
-  var MAP_APP_URL = "";
+  var MAP_APP_URL = "https://experience.arcgis.com/experience/6d471bdc605c4c3b99afce85b7b934e7";
 
   if (MAP_APP_URL) {
     var frame = document.getElementById("map");
