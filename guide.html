@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rSVI Guide</title>
+<meta name="description" content="How to use the preliminary rSVI map: layers, classes, and the swipe tool.">
+<style>
+  :root {
+    --bg: #f6f3ec; --card: #ffffff; --text: #2b2a26; --muted: #6b675e;
+    --accent: #8a5a2b; --accent-dark: #6e4620; --line: #e4ddd0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--accent-dark); }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  header {
+    background: var(--text); color: #fff; padding: 10px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+  }
+  header h1 { font-size: 1.2rem; margin: 0; letter-spacing: .02em; }
+  header nav { margin-left: auto; display: flex; gap: 18px; }
+  header a { color: #fff; font-size: .95rem; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 56px; }
+  h2 { font-size: 1.2rem; margin: 34px 0 10px; color: var(--accent-dark); }
+  .notice {
+    background: #fdf3d7; border: 1px solid #e9cf86; border-left: 6px solid #d9a521;
+    border-radius: 8px; padding: 14px 18px;
+  }
+  .notice strong { display: block; margin-bottom: 2px; }
+  ol, ul { padding-left: 1.3em; }
+  li { margin-bottom: 6px; }
+  .classes { list-style: none; padding: 0; margin: 0; }
+  .classes li { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .swatch { width: 26px; height: 26px; border-radius: 4px; border: 1px solid rgba(0,0,0,.25); flex: 0 0 auto; }
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #efeadf; font-size: .9rem; }
+  tr:last-child td { border-bottom: 0; }
+  .open { display: inline-block; margin-top: 8px; background: var(--accent); color: #fff; text-decoration: none;
+          font-weight: 600; padding: 11px 22px; border-radius: 8px; }
+  .open:hover { background: var(--accent-dark); }
+</style>
+</head>
+<body>
+<header>
+  <h1>rSVI Guide</h1>
+  <nav>
+    <a href="rsvi.html">rSVI map</a>
+    <a href="index.html">RHEM home</a>
+  </nav>
+</header>
+
+<main>
+  <div class="notice">
+    <strong>Preliminary</strong>
+    This map and the rSVI 1.0 and rSVI 1.5 layers are preliminary. They are shared for review,
+    may contain errors, and may change without notice. Please do not use them for decisions
+    or cite them as final results.
+  </div>
+
+  <h2>What this is</h2>
+  <p>An interactive map of the Rangeland Soil Vulnerability Index (rSVI) for 19 western US states
+     at 30&nbsp;m resolution. It lets you view different rSVI versions and compare them side by side.</p>
+  <p>For background on rSVI, see the
+     <a href="https://www.nrcs.usda.gov/sites/default/files/2022-11/ceap-GrazingLands-2022-rSVI_User_Guide.pdf">USDA NRCS rSVI User Guide (PDF)</a>.</p>
+  <a class="open" href="rsvi.html">Open the rSVI map</a>
+
+  <h2>Vulnerability classes</h2>
+  <ul class="classes">
+    <li><span class="swatch" style="background:#a31515"></span>High</li>
+    <li><span class="swatch" style="background:#cf6b43"></span>Moderately high</li>
+    <li><span class="swatch" style="background:#ecc988"></span>Moderate</li>
+    <li><span class="swatch" style="background:#1f9616"></span>Low</li>
+  </ul>
+  <p>Areas with no color have no data. The NRCS rSVI layer uses its own colors, shown in the Legend tool.</p>
+
+  <h2>Using the map</h2>
+  <p>The round buttons at the bottom left of the map open the tools.</p>
+  <ul>
+    <li><strong>Layers:</strong> switch layers on and off. Layers higher in the list draw on top.</li>
+    <li><strong>Legend:</strong> shows the colors for the layers that are switched on.</li>
+    <li><strong>Basemap:</strong> change the background map.</li>
+    <li><strong>Swipe:</strong> compare two layers side by side (see below).</li>
+    <li><strong>Read a value:</strong> click anywhere on the map to see the class at that spot.</li>
+  </ul>
+
+  <h2>Comparing two layers with Swipe</h2>
+  <ol>
+    <li>Open <strong>Swipe</strong> and switch it on. A vertical bar appears on the map.</li>
+    <li>Under <strong>Leading</strong>, tick the layer you want on the left of the bar.</li>
+    <li>Under <strong>Trailing</strong>, tick the layer you want on the right.</li>
+    <li>Open <strong>Layers</strong> and switch off any other rSVI layer. A layer that is on but not
+        ticked in Swipe covers both sides and hides the comparison.</li>
+    <li>Drag the bar left and right.</li>
+  </ol>
+
+  <h2>Layers</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Layer</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>rSVI 1.0</td><td>This project (preliminary)</td></tr>
+        <tr><td>rSVI 1.5</td><td>This project (preliminary)</td></tr>
+        <tr><td>NRCS rSVI for water</td><td>USDA NRCS, rSVI for Water Erosion 30&nbsp;m</td></tr>
+        <tr><td>NLCD 2021</td><td>Land cover, Multi-Resolution Land Characteristics Consortium</td></tr>
+        <tr><td>Watershed Boundary</td><td>USGS Watershed Boundary Dataset</td></tr>
+        <tr><td>Major Land Resource Areas (MLRA)</td><td>USDA NRCS</td></tr>
+        <tr><td>USA Federal Lands, County, State</td><td>Esri</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>
