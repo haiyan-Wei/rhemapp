@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RHEM Maps – Western US</title>
+<meta name="description" content="Interactive maps of rSVI and RHEM model outputs for 19 western US states.">
+
+<!-- =====================================================================
+     SETTINGS: the only things you need to edit are marked "EDIT" below.
+     1. MAP_APP_URL  (in the script at the bottom of this file)
+     2. The text in [square brackets]
+     ===================================================================== -->
+
+<style>
+  :root {
+    --ink: #2b2a26;
+    --muted: #6b675e;
+    --paper: #f6f3ec;
+    --card: #ffffff;
+    --line: #e4ddd0;
+    --accent: #8a5a2b;
+    --accent-dark: #6e4620;
+    --sage: #54705f;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+  }
+  a { color: var(--accent-dark); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--sage); outline-offset: 2px; }
+
+  header {
+    background: var(--ink);
+    color: #fff;
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 24px;
+  }
+  header h1 { font-size: 1.25rem; margin: 0; letter-spacing: .01em; }
+  header p { margin: 0; color: #d8d2c6; font-size: .95rem; flex: 1 1 260px; }
+  header nav a { color: #fff; font-size: .95rem; margin-left: 18px; }
+  header nav a:first-child { margin-left: 0; }
+
+  .map-wrap {
+    position: relative;
+    height: 72vh;
+    min-height: 420px;
+    background: #e7e2d6;
+    border-bottom: 1px solid var(--line);
+  }
+  .map-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .placeholder {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 24px; color: var(--muted);
+    background:
+      repeating-linear-gradient(135deg, rgba(84,112,95,.07) 0 14px, transparent 14px 28px);
+  }
+  .placeholder strong { color: var(--ink); font-size: 1.2rem; }
+
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 48px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 12px; }
+  h2:first-child { margin-top: 0; }
+
+  .tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
+  .tips li { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .tips b { display: block; color: var(--accent-dark); margin-bottom: 2px; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #efeadf; font-size: .9rem; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  .table-scroll { overflow-x: auto; }
+
+  .note { color: var(--muted); font-size: .92rem; }
+  footer { border-top: 1px solid var(--line); padding: 18px 20px 28px; text-align: center; color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>RHEM Maps</h1>
+  <p>rSVI and RHEM model outputs for 19 western US states, at 30&nbsp;m resolution</p>
+  <nav>
+    <a href="#about">About the layers</a>
+    <a href="index.html">RHEM home</a>
+  </nav>
+</header>
+
+<div class="map-wrap">
+  <iframe id="map" title="Interactive map of rSVI layers" allow="fullscreen; geolocation" hidden></iframe>
+  <div class="placeholder" id="placeholder">
+    <strong>Map coming soon</strong>
+    <span>The layers are being published. The interactive map will appear here.</span>
+  </div>
+</div>
+
+<main>
+  <h2>How to use the map</h2>
+  <ul class="tips">
+    <li><b>Switch layers</b>Open the layer list and turn layers on or off.</li>
+    <li><b>Compare two layers</b>Turn on Swipe and drag the bar left and right.</li>
+    <li><b>Read a value</b>Click anywhere on the map to see the value at that spot.</li>
+  </ul>
+
+  <h2 id="about">About the layers</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Layer</th><th>What it shows</th><th>Values</th></tr>
+      </thead>
+      <tbody>
+        <!-- EDIT: replace the text in [brackets] -->
+        <tr><td>rSVI 1.0</td><td>[One sentence describing this layer]</td><td>[Range or classes]</td></tr>
+        <tr><td>rSVI 1.5</td><td>[One sentence describing this layer]</td><td>[Range or classes]</td></tr>
+        <tr><td>rSVI 2.0</td><td>[One sentence describing this layer]</td><td>[Range or classes]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Data version: [date]. These are model results and are updated periodically.</p>
+
+  <h2>Credits and contact</h2>
+  <!-- EDIT: replace the text in [brackets] -->
+  <p>[Who produced the data, funding acknowledgment, and how to cite it.]</p>
+  <p>Questions: <a href="mailto:REPLACE@example.edu">[your contact email]</a></p>
+</main>
+
+<footer>
+  [Your group or lab name] · University of Arizona
+</footer>
+
+<script>
+  // EDIT: paste the public address of your ArcGIS map app between the quotes.
+  // Example: "https://experience.arcgis.com/experience/abc123..."
+  // Leave it empty to keep showing "Map coming soon".
+  var MAP_APP_URL = "";
+
+  if (MAP_APP_URL) {
+    var frame = document.getElementById("map");
+    frame.src = MAP_APP_URL;
+    frame.hidden = false;
+    document.getElementById("placeholder").hidden = true;
+  }
+</script>
+
+</body>
+</html>
